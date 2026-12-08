@@ -26,9 +26,19 @@ def validate_start(grid, start_row, start_column):
     raise NotImplementedError
 
 
-def copy_grid(grid):
+def deep_copy_map(map):
     """Return an independent copy of a 2D grid."""
-    raise NotImplementedError
+    new_map = []
+    for row in map:
+        new_row = []
+        for cell in row:
+            new_row = new_row + [cell]
+        new_map = new_map + [new_row]
+    return new_map
+
+
+# same function to avoid mistakes in runnig
+copy_grid = deep_copy_map
 
 
 def neighbors(grid, row, column):
