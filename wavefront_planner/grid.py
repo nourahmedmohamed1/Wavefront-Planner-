@@ -65,4 +65,20 @@ def neighbors(grid, row, column):
     ``row`` and ``column`` are 0-based. The result is a list of (row, column)
     pairs that lie inside the grid and are not obstacles.
     """
-    raise NotImplementedError
+    if not grid or not grid[0]:
+        return []
+
+    row_count = len(grid)
+    column_count = len(grid[0])
+    free_neighbors = []
+
+    for d_row, d_col in NEIGHBOR_OFFSETS:
+        next_row = row + d_row
+        next_col = column + d_col
+
+        # Keep only coordinates inside the grid that are not obstacles (1)
+        if 0 <= next_row < row_count and 0 <= next_col < column_count:
+            if grid[next_row][next_col] != 1:
+                free_neighbors.append((next_row, next_col))
+
+    return free_neighbors
