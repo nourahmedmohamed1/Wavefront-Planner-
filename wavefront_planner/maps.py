@@ -45,6 +45,15 @@ def load_small_map():
 def find_goal(grid):
     """Return the (row, column) of the cell whose value is 2.
 
-    Indices are 0-based.
+    Indices are 0-based. Returns None if the grid has no goal.
     """
-    raise NotImplementedError
+    row_index = 0
+    for row in grid:
+        column_index = 0
+        for value in row:
+            if value == 2:
+                return row_index, column_index
+            column_index += 1
+        row_index += 1
+    return None
+
