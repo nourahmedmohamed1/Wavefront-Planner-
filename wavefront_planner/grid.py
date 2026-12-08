@@ -1,5 +1,7 @@
 """Grid helpers: validation, copying and neighbourhood lookup."""
 
+from .maps import find_goal
+
 # Neighbour offsets in priority order: up, right, down, left, then the
 # diagonals (up-right, down-right, down-left, up-left).
 NEIGHBOR_OFFSETS = (
@@ -23,7 +25,23 @@ def validate_start(grid, start_row, start_column):
         If the position is outside the grid, falls on an obstacle, or the
         grid does not contain a goal cell.
     """
-    raise NotImplementedError
+    if find_goal(grid) is None:
+        raise ValueError("grid has no goal cell")
+
+    row = start_row - 1
+    column = start_column - 1
+    row_count = 0
+    for _ in grid:
+        row_count += 1
+    column_count = 0
+    for _ in grid[0]:
+        column_count += 1
+
+    if row < 0 or row >= row_count or column < 0 or column >= column_count:
+        raise ValueError("start position is outside the grid")
+    if grid[row][column] == 1:
+        raise ValueError("start position is on an obstacle")
+    return row, column
 
 
 def deep_copy_map(map):
