@@ -1,13 +1,30 @@
-"""Run the planner on the bundled maze and display the result."""
+import os
 
-from wavefront_planner import load_maze, planner
+from wavefront_planner import load_maze, load_small_map, planner
 from wavefront_planner.visualization import plot_map
 
 
 def main():
-    grid = load_maze()
-    value_map, trajectory = planner(grid, 45, 4)
-    plot_map(value_map, trajectory)
+    figures_dir = "figures"
+    os.makedirs(figures_dir, exist_ok=True)
+
+    small_map = load_small_map()
+    small_values, small_path = planner(small_map, 13, 2)
+    print(f"Small map path length: {len(small_path)} cells")
+    plot_map(
+        small_values,
+        small_path,
+        save_path=os.path.join(figures_dir, "small_map.png"),
+    )
+
+    maze = load_maze()
+    maze_values, maze_path = planner(maze, 45, 4)
+    print(f"Large maze path length: {len(maze_path)} cells")
+    plot_map(
+        maze_values,
+        maze_path,
+        save_path=os.path.join(figures_dir, "large_maze.png"),
+    )
 
 
 if __name__ == "__main__":

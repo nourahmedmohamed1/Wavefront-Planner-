@@ -1,59 +1,46 @@
-"""Shortest-path extraction from a wavefront value map."""
-
 from .grid import NEIGHBOR_OFFSETS
 
 
 def extract_trajectory(value_map, start_row, start_column):
-    """Return the optimal path from a start cell to the goal.
-
-    ``start_row`` and ``start_column`` are 1-based. The result is a list of
-    1-based ``[row, column]`` pairs, beginning at the start and ending at the
-    goal.
-    """
-    # Count rows and columns manually (no built-in len())
-    rows = 0
-    for _ in value_map:
-        rows += 1
-    if rows == 0:
+    """Trace a shortest path from 1-based (start_row, start_column) to the goal."""
+    rows = len(value_map)
+    if rows == 0 or len(value_map[0]) == 0:
         return []
 
-    cols = 0
-    for _ in value_map[0]:
-        cols += 1
+    columns = len(value_map[0])
+    current_row = start_row - 1
+    current_column = start_column - 1
 
-    # Convert 1-based coordinates to 0-based indices
-    r = start_row - 1
-    c = start_column - 1
-
-    # Invalid start: out of bounds, obstacle (1), or unreachable (0)
-    if r < 0 or r >= rows or c < 0 or c >= cols:
+    if current_row < 0 or current_row >= rows:
         return []
-    if value_map[r][c] < 2:
+    if current_column < 0 or current_column >= columns:
+        return []
+    if value_map[current_row][current_column] < 2:
         return []
 
-    trajectory = [[r + 1, c + 1]]
+    trajectory = [[current_row + 1, current_column + 1]]
 
-    while value_map[r][c] != 2:
-        best_value = value_map[r][c]
-        best_r = -1
-        best_c = -1
+    while value_map[current_row][current_column] != 2:
+        best_value = value_map[current_row][current_column]
+        best_row = -1
+        best_column = -1
 
-        for dr, dc in NEIGHBOR_OFFSETS:
-            nr = r + dr
-            nc = c + dc
-            if 0 <= nr < rows and 0 <= nc < cols:
-                v = value_map[nr][nc]
-                # Strict "<" preserves priority order on equal values
-                if v >= 2 and v < best_value:
-                    best_value = v
-                    best_r = nr
-                    best_c = nc
+        for d_row, d_col in NEIGHBOR_OFFSETS:
+            next_row = current_row + d_row
+            next_column = current_column + d_col
+            if 0 <= next_row < rows and 0 <= next_column < columns:
+                neighbor_value = value_map[next_row][next_column]
+                # Strict '<' keeps the first neighbor in priority order on ties.
+                if neighbor_value >= 2 and neighbor_value < best_value:
+                    best_value = neighbor_value
+                    best_row = next_row
+                    best_column = next_column
 
-        if best_r == -1:
+        if best_row == -1:
             return []
 
-        r = best_r
-        c = best_c
-        trajectory.append([r + 1, c + 1])
+        current_row = best_row
+        current_column = best_column
+        trajectory.append([current_row + 1, current_column + 1])
 
     return trajectory
