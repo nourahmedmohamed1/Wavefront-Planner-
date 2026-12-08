@@ -1,11 +1,11 @@
-from .grid import deep_copy_map, neighbors
+from .grid import count_items, deep_copy_map, neighbors
 from .maps import find_goal
 from .queue import CustomQueue
 
 
 def build_value_map(grid, goal=None):
     """Propagate wavefront distances from the goal (2) across all reachable free cells."""
-    if len(grid) == 0 or len(grid[0]) == 0:
+    if count_items(grid) == 0 or count_items(grid[0]) == 0:
         return []
 
     # Copy the input grid so the original map is not modified.

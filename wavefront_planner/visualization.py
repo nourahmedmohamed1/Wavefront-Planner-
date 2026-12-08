@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
 
+from .grid import count_items
 from .maps import find_goal
 
 FREE, OBSTACLE, PATH, START, GOAL = 0, 1, 2, 3, 4
@@ -14,11 +15,11 @@ MAX_ANNOTATED_CELLS = 500
 
 def plot_map(value_map, trajectory=None, save_path=None, show=True):
     """Plot a wavefront value map and optional 1-based trajectory."""
-    if len(value_map) == 0 or len(value_map[0]) == 0:
+    rows = count_items(value_map)
+    if rows == 0 or count_items(value_map[0]) == 0:
         return
 
-    rows = len(value_map)
-    columns = len(value_map[0])
+    columns = count_items(value_map[0])
     goal = find_goal(value_map)
 
     # Color each cell by category.

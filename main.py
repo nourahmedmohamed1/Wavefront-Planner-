@@ -1,6 +1,7 @@
 import os
 
 from wavefront_planner import load_maze, load_small_map, planner
+from wavefront_planner.grid import count_items
 from wavefront_planner.visualization import plot_map
 
 
@@ -10,7 +11,7 @@ def main():
 
     small_map = load_small_map()
     small_values, small_path = planner(small_map, 13, 2)
-    print(f"Small map path length: {len(small_path)} cells")
+    print(f"Small map path length: {count_items(small_path)} cells")
     plot_map(
         small_values,
         small_path,
@@ -19,7 +20,7 @@ def main():
 
     maze = load_maze()
     maze_values, maze_path = planner(maze, 45, 4)
-    print(f"Large maze path length: {len(maze_path)} cells")
+    print(f"Large maze path length: {count_items(maze_path)} cells")
     plot_map(
         maze_values,
         maze_path,

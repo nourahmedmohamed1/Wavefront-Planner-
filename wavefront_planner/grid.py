@@ -14,9 +14,18 @@ NEIGHBOR_OFFSETS = (
 )
 
 
+def count_items(seq):
+    """Return the number of items in a sequence without using len()."""
+    count = 0
+    for _ in seq:
+        count += 1
+    return count
+
+
 def validate_start(grid, start_row, start_column):
     """Validate a 1-based start cell and return (row, column, goal) in 0-based indices."""
-    if len(grid) == 0 or len(grid[0]) == 0:
+    row_count = count_items(grid)
+    if row_count == 0 or count_items(grid[0]) == 0:
         raise ValueError("grid is empty")
 
     goal = find_goal(grid)
@@ -25,8 +34,7 @@ def validate_start(grid, start_row, start_column):
 
     row = start_row - 1
     column = start_column - 1
-    row_count = len(grid)
-    column_count = len(grid[0])
+    column_count = count_items(grid[0])
 
     if row < 0 or row >= row_count or column < 0 or column >= column_count:
         raise ValueError("start position is outside the grid")
@@ -42,18 +50,18 @@ def deep_copy_map(grid):
     for row in grid:
         new_row = []
         for cell in row:
-            new_row.append(int(cell))
-        new_map.append(new_row)
+            new_row = new_row + [int(cell)]
+        new_map = new_map + [new_row]
     return new_map
 
 
 def neighbors(grid, row, column):
     """Return 0-based (row, column) pairs of non-obstacle neighbors in priority order."""
-    if len(grid) == 0 or len(grid[0]) == 0:
+    row_count = count_items(grid)
+    if row_count == 0 or count_items(grid[0]) == 0:
         return []
 
-    row_count = len(grid)
-    column_count = len(grid[0])
+    column_count = count_items(grid[0])
     free_neighbors = []
 
     for d_row, d_col in NEIGHBOR_OFFSETS:
@@ -62,6 +70,6 @@ def neighbors(grid, row, column):
 
         if 0 <= next_row < row_count and 0 <= next_col < column_count:
             if grid[next_row][next_col] != 1:
-                free_neighbors.append((next_row, next_col))
+                free_neighbors = free_neighbors + [(next_row, next_col)]
 
     return free_neighbors

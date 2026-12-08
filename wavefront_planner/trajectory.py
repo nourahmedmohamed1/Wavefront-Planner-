@@ -1,13 +1,13 @@
-from .grid import NEIGHBOR_OFFSETS
+from .grid import NEIGHBOR_OFFSETS, count_items
 
 
 def extract_trajectory(value_map, start_row, start_column):
     """Trace a shortest path from 1-based (start_row, start_column) to the goal."""
-    rows = len(value_map)
-    if rows == 0 or len(value_map[0]) == 0:
+    rows = count_items(value_map)
+    if rows == 0 or count_items(value_map[0]) == 0:
         return []
 
-    columns = len(value_map[0])
+    columns = count_items(value_map[0])
     current_row = start_row - 1
     current_column = start_column - 1
 
@@ -41,6 +41,6 @@ def extract_trajectory(value_map, start_row, start_column):
 
         current_row = best_row
         current_column = best_column
-        trajectory.append([current_row + 1, current_column + 1])
+        trajectory = trajectory + [[current_row + 1, current_column + 1]]
 
     return trajectory
