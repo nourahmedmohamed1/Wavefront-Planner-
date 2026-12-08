@@ -1,4 +1,5 @@
 """Map loading and goal lookup."""
+from scipy.io import loadmat
 
 DEFAULT_MAZE_PATH = "data/maze.mat"
 
@@ -14,7 +15,8 @@ def load_maze(path=DEFAULT_MAZE_PATH):
     list[list[int]]
         The grid as a list of rows.
     """
-    raise NotImplementedError
+    data = loadmat(path)
+    return data["map"].tolist()
 
 
 def load_small_map():
